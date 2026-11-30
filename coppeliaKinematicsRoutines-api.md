@@ -184,7 +184,7 @@ bool ikAddElement(int ikGroupHandle,int tipHandle,int* ikElementHandle)
 
 - **ikGroupHandle** (int): the handle of the IK group.
 - **tipHandle** (int): the handle of the dummy object that should act as the tip in the IK element.
-- **ikElementHandle** (int*): the IK element handle in the IK group, in return.
+- **ikElementHandle** (int\*): the IK element handle in the IK group, in return.
 
 #### Return values:
 
@@ -207,8 +207,8 @@ bool ikComputeGroupJacobian(int ikGroupHandle,std::vector* jacobian,std::vector*
 #### Parameters:
 
 - **ikGroupHandle** (int): the handle of the IK group
-- **jacobian** (std::vector*): the jacobian in return (row major order). Each row corresponds to one constraint in following order: x, y, z, alpha, beta, gamma. Each column corresponds to one joint, from base to tip. Can be nullptr
-- **errorVect** (std::vector*): the error vector between the target and the tip. Can be nullptr
+- **jacobian** (std::vector\*): the jacobian in return (row major order). Each row corresponds to one constraint in following order: x, y, z, alpha, beta, gamma. Each column corresponds to one joint, from base to tip. Can be nullptr
+- **errorVect** (std::vector\*): the error vector between the target and the tip. Can be nullptr
 
 #### Return values:
 
@@ -233,11 +233,11 @@ bool ikComputeJacobian(int baseHandle,int jointHandle,int constraints,const CPos
 - **baseHandle** (int): the handle of the base of the kinematic chain, or -1 for the world
 - **jointHandle** (int): the handle of the last joint in the kinematic chain, when going from base to tip
 - **constraints** (int): a combination of following is possible: ik_constraint_x, ik_constraint_y, ik_constraint_z, ik_constraint_alpha_beta, ik_constraint_gamma. For convenience we also have ik_constraint_position=ik_constraint_x|ik_constraint_y|ik_constraint_z, ik_constraint_orientation=ik_constraint_alpha_beta|ik_constraint_gamma, and ik_constraint_pose=ik_constraint_position|ik_constraint_orientation.
-- **tipPose** (const CPose*): the pose of the tip object, relative to the world
-- **targetPose** (const CPose*): the pose of the target object, relative to the world. Can be nullptr, in which case the targetPose is the same as the tipPose
-- **constrBasePose** (const CPose*): the pose that should serve as the reference frame for positional constraints, or nullptr to use the base object instead
-- **jacobian** (std::vector*): the jacobian in return (row major order). Each row corresponds to one constraint in following order: x, y, z, alpha, beta, gamma. Each column corresponds to one joint, from base to tip. Can be nullptr
-- **errorVect** (std::vector*): the error vector between the target and the tip. Can be nullptr
+- **tipPose** (const CPose\*): the pose of the tip object, relative to the world
+- **targetPose** (const CPose\*): the pose of the target object, relative to the world. Can be nullptr, in which case the targetPose is the same as the tipPose
+- **constrBasePose** (const CPose\*): the pose that should serve as the reference frame for positional constraints, or nullptr to use the base object instead
+- **jacobian** (std::vector\*): the jacobian in return (row major order). Each row corresponds to one constraint in following order: x, y, z, alpha, beta, gamma. Each column corresponds to one joint, from base to tip. Can be nullptr
+- **errorVect** (std::vector\*): the error vector between the target and the tip. Can be nullptr
 
 #### Return values:
 
@@ -259,8 +259,8 @@ bool ikCreateDummy(const char* dummyName/*=nullptr*/,int* dummyHandle)
 
 #### Parameters:
 
-- **dummyName** (const char*, default: nullptr*/): the name of the dummy.
-- **dummyHandle** (int*): the handle of the dummy, in return.
+- **dummyName** (const char\*, default: nullptr\*/): the name of the dummy.
+- **dummyHandle** (int\*): the handle of the dummy, in return.
 
 #### Return values:
 
@@ -282,7 +282,7 @@ bool ikCreateEnvironment(int* environmentHandle=nullptr,int flags=0)
 
 #### Parameters:
 
-- **environmentHandle** (int*, default: nullptr): the handle of the newly created environment.
+- **environmentHandle** (int\*, default: nullptr): the handle of the newly created environment.
 - **flags** (int, default: 0): keep at 0
 
 #### Return values:
@@ -305,8 +305,8 @@ bool ikCreateGroup(const char* ikGroupName/*=nullptr*/,int* ikGroupHandle)
 
 #### Parameters:
 
-- **ikGroupName** (const char*, default: nullptr*/): the name of the IK group.
-- **ikGroupHandle** (int*): the handle of the IK group, in return.
+- **ikGroupName** (const char\*, default: nullptr\*/): the name of the IK group.
+- **ikGroupHandle** (int\*): the handle of the IK group, in return.
 
 #### Return values:
 
@@ -328,9 +328,9 @@ bool ikCreateJoint(const char* jointName/*=nullptr*/,int jointType,int* jointHan
 
 #### Parameters:
 
-- **jointName** (const char*, default: nullptr*/): the name of the joint.
+- **jointName** (const char\*, default: nullptr\*/): the name of the joint.
 - **jointType** (int): the type of the joint. supported types are ik_jointtype_revolute, ik_jointtype_prismatic and ik_jointtype_spherical.
-- **jointHandle** (int*): the handle of the joint, in return.
+- **jointHandle** (int\*): the handle of the joint, in return.
 
 #### Return values:
 
@@ -352,7 +352,7 @@ bool ikDoesGroupExist(const char* ikGroupName)
 
 #### Parameters:
 
-- **ikGroupName** (const char*): the name of the IK group.
+- **ikGroupName** (const char\*): the name of the IK group.
 
 #### Return values:
 
@@ -374,7 +374,7 @@ bool ikDoesObjectExist(const char* objectName)
 
 #### Parameters:
 
-- **objectName** (const char*): the name of the object.
+- **objectName** (const char\*): the name of the object.
 
 #### Return values:
 
@@ -396,7 +396,7 @@ bool ikDuplicateEnvironment(int* newEnvironmentHandle)
 
 #### Parameters:
 
-- **newEnvironmentHandle** (int*): the handle of the newly created environment.
+- **newEnvironmentHandle** (int\*): the handle of the newly created environment.
 
 #### Return values:
 
@@ -418,7 +418,7 @@ bool ikEraseEnvironment(int* switchedEnvironmentHandle=nullptr)
 
 #### Parameters:
 
-- **switchedEnvironmentHandle** (int*, default: nullptr): the handle of the environment that was switched to, or -1 if there is no environment left.
+- **switchedEnvironmentHandle** (int\*, default: nullptr): the handle of the environment that was switched to, or -1 if there is no environment left.
 
 #### Return values:
 
@@ -464,11 +464,11 @@ int ikFindConfig(int ikGroupHandle,size_t jointCnt,const int* jointHandles,doubl
 
 - **ikGroupHandle** (int): the handle of the IK group.
 - **jointCnt** (size_t): the number of joint handles provided in the jointHandles array.
-- **jointHandles** (const int*): an array with jointCnt entries, that specifies the joint handles for the joints we wish to retrieve the values calculated by the IK.
+- **jointHandles** (const int\*): an array with jointCnt entries, that specifies the joint handles for the joints we wish to retrieve the values calculated by the IK.
 - **thresholdDist** (double): a distance indicating when IK should be computed in order to try to bring the tip onto the target: since the search algorithm proceeds by generating random configurations, many of them produce a tip pose that is too far from the target pose to run IK successfully. Choosing a large value will result in slow calculations, choosing a small value might produce a smaller subset of solutions. Distance between two poses is calculated using a metric (see metric argument below).
 - **maxSearchTimeInMs** (int): the maximum time in milliseconds before this function returns.
-- **retConfig** (double*): an array with jointCnt entries, that will receive the IK calculated joint values, as specified by the jointHandles array.
-- **metric** (const double*, default: nullptr): an array to 4 values indicating a metric used to compute pose-pose distances: distance=sqrt((dx*metric[0])^2+(dy*metric[1])^2+(dz*metric[2])^2+(angle*metric[3])^2).
+- **retConfig** (double\*): an array with jointCnt entries, that will receive the IK calculated joint values, as specified by the jointHandles array.
+- **metric** (const double\*, default: nullptr): an array to 4 values indicating a metric used to compute pose-pose distances: distance=sqrt((dx \* metric[0])^2 + (dy \* metric[1])^2 + (dz \* metric[2])^2 + (angle \* metric[3])^2).
 - **validationCallback** (default: nullptr): a callback function taking as input argument the proposed joint values (i.e. a configuration), and as return value whether the configuration is valid (e.g. is not colliding).
 
 #### Return values:
@@ -493,15 +493,15 @@ int ikGetConfigForTipPose(int ikGroupHandle,size_t jointCnt,const int* jointHand
 
 - **ikGroupHandle** (int): the handle of the IK group.
 - **jointCnt** (size_t): the number of joint handles provided in the jointHandles array.
-- **jointHandles** (const int*): an array with jointCnt entries, that specifies the joint handles for the joints we wish to retrieve the values calculated by the IK.
+- **jointHandles** (const int\*): an array with jointCnt entries, that specifies the joint handles for the joints we wish to retrieve the values calculated by the IK.
 - **thresholdDist** (double): a distance indicating when IK should be computed in order to try to bring the tip onto the target: since the search algorithm proceeds by generating random configurations, many of them produce a tip pose that is too far from the target pose to run IK successfully. Choosing a large value will result in slow calculations, choosing a small value might produce a smaller subset of solutions. Distance between two poses is calculated using a metric (see metric argument below).
 - **maxIterations** (int): the maximum number of iterations before this function returns. Alternatively, one can specify an upper time limit, in milliseconds, after which the function returns with maxIterations=-timeLimitInMs.
-- **retConfig** (double*): an array with jointCnt entries, that will receive the IK calculated joint values, as specified by the jointHandles array.
-- **metric** (const double*, default: nullptr): an array to 4 values indicating a metric used to compute pose-pose distances: distance=sqrt((dx*metric[0])^2+(dy*metric[1])^2+(dz*metric[2])^2+(angle*metric[3])^2).
+- **retConfig** (double\*): an array with jointCnt entries, that will receive the IK calculated joint values, as specified by the jointHandles array.
+- **metric** (const double\*, default: nullptr): an array to 4 values indicating a metric used to compute pose-pose distances: distance = sqrt((dx \* metric[0])^2 + (dy \* metric[1])^2 + (dz \* metric[2])^2 + (angle \* metric[3])^2).
 - **validationCallback** (default: nullptr): a callback function taking as input argument the proposed joint values (i.e. a configuration), and as return value whether the configuration is valid (e.g. is not colliding).
-- **jointOptions** (const int*, default: nullptr): a bit-coded value corresponding to each specified joint handle. Bit 0 (i.e. 1) indicates the corresponding joint is dependent of another joint.
-- **lowLimits** (const double*, default: nullptr): an optional array pointing to different low limit values for each specified joint. This can be useful when you wish to explore a sub-set of the joint's intervals.
-- **ranges** (const double*, default: nullptr): an optional array pointing to different range values for each specified joint. This can be useful when you wish to explore a sub-set of the joint's intervals. If the range value is 0, then the lowLimit and range values are taken from the joint's properties. If the range value is negative, then the search interval will be centered around the current joint linear/angular position, with an extent of (-range).
+- **jointOptions** (const int\*, default: nullptr): a bit-coded value corresponding to each specified joint handle. Bit 0 (i.e. 1) indicates the corresponding joint is dependent of another joint.
+- **lowLimits** (const double\*, default: nullptr): an optional array pointing to different low limit values for each specified joint. This can be useful when you wish to explore a sub-set of the joint's intervals.
+- **ranges** (const double\*, default: nullptr): an optional array pointing to different range values for each specified joint. This can be useful when you wish to explore a sub-set of the joint's intervals. If the range value is 0, then the lowLimit and range values are taken from the joint's properties. If the range value is negative, then the search interval will be centered around the current joint linear/angular position, with an extent of (-range).
 
 #### Return values:
 
@@ -525,8 +525,8 @@ bool ikGetElementBase(int ikGroupHandle,int ikElementHandle,int* baseHandle,int*
 
 - **ikGroupHandle** (int): the handle of the IK group.
 - **ikElementHandle** (int): the IK element handle, or X, where X=handleOfTipDummy|ik_handleflag_tipdummy (if several IK elements with the same tip dummy exist, then the first encountered will be selected).
-- **baseHandle** (int*): the handle of the base object, in return, or -1 if the world is the base.
-- **constraintsBaseHandle** (int*): the handle of the constraints base object, in return, relative to which the constraints are specified. Returns -1 if the constraints are relative to the base object.
+- **baseHandle** (int\*): the handle of the base object, in return, or -1 if the world is the base.
+- **constraintsBaseHandle** (int\*): the handle of the constraints base object, in return, relative to which the constraints are specified. Returns -1 if the constraints are relative to the base object.
 
 #### Return values:
 
@@ -550,7 +550,7 @@ bool ikGetElementConstraints(int ikGroupHandle,int ikElementHandle,int* constrai
 
 - **ikGroupHandle** (int): the handle of the IK group.
 - **ikElementHandle** (int): the IK element handle, or X, where X=handleOfTipDummy|ik_handleflag_tipdummy (if several IK elements with the same tip dummy exist, then the first encountered will be selected).
-- **constraints** (int*): the constraints, in return. A combination of following is possible: ik_constraint_x, ik_constraint_y, ik_constraint_z, ik_constraint_alpha_beta, ik_constraint_gamma. For convenience we also have ik_constraint_position=ik_constraint_x|ik_constraint_y|ik_constraint_z, ik_constraint_orientation=ik_constraint_alpha_beta|ik_constraint_gamma, and ik_constraint_pose=ik_constraint_position|ik_constraint_orientation.
+- **constraints** (int\*): the constraints, in return. A combination of following is possible: ik_constraint_x, ik_constraint_y, ik_constraint_z, ik_constraint_alpha_beta, ik_constraint_gamma. For convenience we also have ik_constraint_position=ik_constraint_x|ik_constraint_y|ik_constraint_z, ik_constraint_orientation=ik_constraint_alpha_beta|ik_constraint_gamma, and ik_constraint_pose=ik_constraint_position|ik_constraint_orientation.
 
 #### Return values:
 
@@ -574,7 +574,7 @@ bool ikGetElementFlags(int ikGroupHandle,int ikElementHandle,int* flags)
 
 - **ikGroupHandle** (int): the handle of the IK group.
 - **ikElementHandle** (int): the IK element handle, or X, where X=handleOfTipDummy|ik_handleflag_tipdummy (if several IK elements with the same tip dummy exist, then the first encountered will be selected).
-- **flags** (int*): bit-coded flags, in return: bit0 set (1): the enabled state of the ik element.
+- **flags** (int\*): bit-coded flags, in return: bit0 set (1): the enabled state of the ik element.
 
 #### Return values:
 
@@ -598,8 +598,8 @@ bool ikGetElementPrecision(int ikGroupHandle,int ikElementHandle,double* linearP
 
 - **ikGroupHandle** (int): the handle of the IK group.
 - **ikElementHandle** (int): the IK element handle, or X, where X=handleOfTipDummy|ik_handleflag_tipdummy (if several IK elements with the same tip dummy exist, then the first encountered will be selected).
-- **linearPrecision** (double*): the required linear precision, in return.
-- **angularPrecision** (double*): the required angular precision, in return.
+- **linearPrecision** (double\*): the required linear precision, in return.
+- **angularPrecision** (double\*): the required angular precision, in return.
 
 #### Return values:
 
@@ -623,9 +623,9 @@ bool ikGetElementWeights(int ikGroupHandle,int ikElementHandle,double* linearWei
 
 - **ikGroupHandle** (int): the handle of the IK group.
 - **ikElementHandle** (int): the IK element handle, or X, where X=handleOfTipDummy|ik_handleflag_tipdummy (if several IK elements with the same tip dummy exist, then the first encountered will be selected).
-- **linearWeight** (double*): the linear resolution weight, in return.
-- **angularWeight** (double*): the angular resolution weight, in return.
-- **elementWeight** (double*, default: nullptr): the overall weight for that IK element, in return.
+- **linearWeight** (double\*): the linear resolution weight, in return.
+- **angularWeight** (double\*): the angular resolution weight, in return.
+- **elementWeight** (double\*, default: nullptr): the overall weight for that IK element, in return.
 
 #### Return values:
 
@@ -648,9 +648,9 @@ bool ikGetGroupCalculation(int ikGroupHandle,int* method,double* damping,int* ma
 #### Parameters:
 
 - **ikGroupHandle** (int): the handle of the IK group.
-- **method** (int*): the resolution method, in return. Possible values are ik_method_pseudo_inverse (features a tiny bit of hard-coded damping), ik_method_undamped_pseudo_inverse, ik_method_damped_least_squares and ik_method_jacobian_transpose.
-- **damping** (double*): the damping, in case the resolution method is ik_method_damped_least_squares, in return.
-- **maxIterations** (int*): the maximum number of iterations, in return.
+- **method** (int\*): the resolution method, in return. Possible values are ik_method_pseudo_inverse (features a tiny bit of hard-coded damping), ik_method_undamped_pseudo_inverse, ik_method_damped_least_squares and ik_method_jacobian_transpose.
+- **damping** (double\*): the damping, in case the resolution method is ik_method_damped_least_squares, in return.
+- **maxIterations** (int\*): the maximum number of iterations, in return.
 
 #### Return values:
 
@@ -673,7 +673,7 @@ bool ikGetGroupFlags(int ikGroupHandle,int* flags)
 #### Parameters:
 
 - **ikGroupHandle** (int): the handle of the IK group.
-- **flags** (int*): the flags of the IK group, in return, bit-coded:
+- **flags** (int\*): the flags of the IK group, in return, bit-coded:
   - ik_group_enabled: the group's enabled state
   - ik_group_ignoremaxsteps: the joints' max step sizes are ignored. Otherwise, when detected, an interpolation factor (originally at 1.0) is successively divided by 2.0 until the max. step sizes are respected
   - ik_group_restoreonbadlintol: the IK world state is left untouched if the linear precision is not reached
@@ -701,8 +701,8 @@ bool ikGetGroupHandle(const char* ikGroupName,int* ikGroupHandle)
 
 #### Parameters:
 
-- **ikGroupName** (const char*): the name of the IK group.
-- **ikGroupHandle** (int*): the returned IK group handle.
+- **ikGroupName** (const char\*): the name of the IK group.
+- **ikGroupHandle** (int\*): the returned IK group handle.
 
 #### Return values:
 
@@ -725,8 +725,8 @@ bool ikGetGroupJointLimitHits(int ikGroupHandle,std::vector<int>* jointHandles,s
 #### Parameters:
 
 - **ikGroupHandle** (int): the handle of the IK group.
-- **jointHandles** (std::vector&lt;int&gt;*): the joint handles that that had joint limits under- or overshot. Can be null
-- **underOrOvershots** (std::vector&lt;double&gt;*): the corresponding under- or overshots, for each of the jointHandles. Can be null
+- **jointHandles** (std::vector<int>\*): the joint handles that that had joint limits under- or overshot. Can be null
+- **underOrOvershots** (std::vector<double>\*): the corresponding under- or overshots, for each of the jointHandles. Can be null
 
 #### Return values:
 
@@ -749,7 +749,7 @@ bool ikGetGroupJoints(int ikGroupHandle,std::vector<int>* jointHandles)
 #### Parameters:
 
 - **ikGroupHandle** (int): the handle of the IK group.
-- **jointHandles** (std::vector&lt;int&gt;*): the joint handles
+- **jointHandles** (std::vector<int>\*): the joint handles
 
 #### Return values:
 
@@ -768,9 +768,9 @@ bool ikGetJointDependency(int jointHandle,int* dependencyJointHandle,double* off
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **dependencyJointHandle** (int*): the handle of the dependency joint, in return.
-- **offset** (double*): the offset, in return. We have joint linear/angular position = dependency joint linear/angular position * mult + offset.
-- **mult** (double*): the multiplication factor, in return. We have joint linear/angular position = dependency joint linear/angular position * mult + offset.
+- **dependencyJointHandle** (int\*): the handle of the dependency joint, in return.
+- **offset** (double\*): the offset, in return. We have joint linear/angular position = dependency joint linear/angular position \* mult + offset.
+- **mult** (double\*): the multiplication factor, in return. We have joint linear/angular position = dependency joint linear/angular position \* mult + offset.
 
 #### Return values:
 
@@ -793,8 +793,8 @@ bool ikGetJointInterval(int jointHandle,bool* cyclic,double* intervalMinAndRange
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **cyclic** (bool*): whether the joint is cyclic (has no limits).
-- **intervalMinAndRange** (double*): a pointer to two values: the joint lower limit, and the joint range (i.e. joint upper limit = joint lower limit + joint range)
+- **cyclic** (bool\*): whether the joint is cyclic (has no limits).
+- **intervalMinAndRange** (double\*): a pointer to two values: the joint lower limit, and the joint range (i.e. joint upper limit = joint lower limit + joint range)
 
 #### Return values:
 
@@ -817,7 +817,7 @@ bool ikGetJointLimitMargin(int jointHandle,double* margin)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **margin** (double*): the margin, in return.
+- **margin** (double\*): the margin, in return.
 
 #### Return values:
 
@@ -840,7 +840,7 @@ bool ikGetJointMatrix(int jointHandle,C4X4Matrix* matrix)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **matrix** (C4X4Matrix*): the transformation matrix, in return.
+- **matrix** (C4X4Matrix\*): the transformation matrix, in return.
 
 #### Return values:
 
@@ -863,7 +863,7 @@ bool ikGetJointMaxStepSize(int jointHandle,double* maxStepSize)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **maxStepSize** (double*): the maximum step size, in return.
+- **maxStepSize** (double\*): the maximum step size, in return.
 
 #### Return values:
 
@@ -886,7 +886,7 @@ bool ikGetJointMode(int jointHandle,int* mode)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **mode** (int*): the joint mode, in return. Possible values are: ik_jointmode_passive, ik_jointmode_ik
+- **mode** (int\*): the joint mode, in return. Possible values are: ik_jointmode_passive, ik_jointmode_ik
 
 #### Return values:
 
@@ -909,7 +909,7 @@ bool ikGetJointPosition(int jointHandle,double* position)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **position** (double*): the position, in return.
+- **position** (double\*): the position, in return.
 
 #### Return values:
 
@@ -932,7 +932,7 @@ bool ikGetJointScrewLead(int jointHandle,double* lead)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **lead** (double*): the screw lead of the joint, in return. A lead value of zero represents a revolute joint, a value different from zero represents a screw.
+- **lead** (double\*): the screw lead of the joint, in return. A lead value of zero represents a revolute joint, a value different from zero represents a screw.
 
 #### Return values:
 
@@ -955,7 +955,7 @@ bool ikGetJointTransformation(int jointHandle,CPose* transf)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **transf** (CPose*): the transformation, in return.
+- **transf** (CPose\*): the transformation, in return.
 
 #### Return values:
 
@@ -978,7 +978,7 @@ bool ikGetJointType(int jointHandle,int* jointType)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **jointType** (int*): the joint type, in return. Possible values are: ik_jointtype_revolute, ik_jointtype_prismatic and ik_jointtype_spherical.
+- **jointType** (int\*): the joint type, in return. Possible values are: ik_jointtype_revolute, ik_jointtype_prismatic and ik_jointtype_spherical.
 
 #### Return values:
 
@@ -1001,7 +1001,7 @@ bool ikGetJointWeight(int jointHandle,double* ikWeight)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **ikWeight** (double*): the IK weight, in return.
+- **ikWeight** (double\*): the IK weight, in return.
 
 #### Return values:
 
@@ -1042,7 +1042,7 @@ bool ikGetLinkedDummy(int dummyHandle,int* linkedDummyHandle)
 #### Parameters:
 
 - **dummyHandle** (int): the handle of the dummy object.
-- **linkedDummyHandle** (int*): the handle of the linked dummy object, in return. Is -1 if no dummy object is linked to this one.
+- **linkedDummyHandle** (int\*): the handle of the linked dummy object, in return. Is -1 if no dummy object is linked to this one.
 
 #### Return values:
 
@@ -1064,8 +1064,8 @@ bool ikGetObjectHandle(const char* objectName,int* objectHandle)
 
 #### Parameters:
 
-- **objectName** (const char*): the name of the object.
-- **objectHandle** (int*): the returned object handle.
+- **objectName** (const char\*): the name of the object.
+- **objectHandle** (int\*): the returned object handle.
 
 #### Return values:
 
@@ -1089,7 +1089,7 @@ bool ikGetObjectMatrix(int objectHandle,int relativeToObjectHandle,C4X4Matrix* m
 
 - **objectHandle** (int): the handle of the object.
 - **relativeToObjectHandle** (int): the handle of an object relative to which we want the matrix expressed. Otherwise, specify ik_handle_world if you want the absolute matrix, or ik_handle_parent if you want the matrix relative to the parent object.
-- **matrix** (C4X4Matrix*): a pointer to 12 values representing the transformation matrix (the last row of the 4x4 matrix (0,0,0,1) is omitted)
+- **matrix** (C4X4Matrix\*): a pointer to 12 values representing the transformation matrix (the last row of the 4x4 matrix (0,0,0,1) is omitted)
 
 #### Return values:
 
@@ -1112,7 +1112,7 @@ bool ikGetObjectParent(int objectHandle,int* parentObjectHandle)
 #### Parameters:
 
 - **objectHandle** (int): the handle of the object.
-- **parentObjectHandle** (int*): the returned handle of the parent, or -1 if the object has no parent.
+- **parentObjectHandle** (int\*): the returned handle of the parent, or -1 if the object has no parent.
 
 #### Return values:
 
@@ -1135,10 +1135,10 @@ bool ikGetObjects(size_t index,int* objectHandle=nullptr,std::string* objectName
 #### Parameters:
 
 - **index** (size_t): the zero-based index. Start at 0, and increment until the return value is false, in order to loop through all objects in the environment.
-- **objectHandle** (int*, default: nullptr): the handle of the object, in return.
-- **objectName** (std::string*, default: nullptr): the name of the object, in return.
-- **isJoint** (bool*, default: nullptr): whether the object is a joint, in return.
-- **jointType** (int*, default: nullptr): the type of joint, in return, if the object at the specified index is a joint. Possible values are ik_jointtype_revolute, ik_jointtype_prismatic or ik_jointtype_spherical.
+- **objectHandle** (int\*, default: nullptr): the handle of the object, in return.
+- **objectName** (std::string\*, default: nullptr): the name of the object, in return.
+- **isJoint** (bool\*, default: nullptr): whether the object is a joint, in return.
+- **jointType** (int\*, default: nullptr): the type of joint, in return, if the object at the specified index is a joint. Possible values are ik_jointtype_revolute, ik_jointtype_prismatic or ik_jointtype_spherical.
 
 #### Return values:
 
@@ -1162,7 +1162,7 @@ bool ikGetObjectTransformation(int objectHandle,int relativeToObjectHandle,CPose
 
 - **objectHandle** (int): the handle of the object.
 - **relativeToObjectHandle** (int): the handle of an object relative to which we want the transformation expressed. Otherwise, specify ik_handle_world if you want the absolute transformation, or ik_handle_parent if you want the transformation relative to the parent object.
-- **transf** (CPose*): a pointer to the transformation that will be returned.
+- **transf** (CPose\*): a pointer to the transformation that will be returned.
 
 #### Return values:
 
@@ -1185,7 +1185,7 @@ bool ikGetObjectType(int objectHandle,int* objectType)
 #### Parameters:
 
 - **objectHandle** (int): the handle of the object.
-- **objectType** (int*): the returned type of the object.
+- **objectType** (int\*): the returned type of the object.
 
 #### Return values:
 
@@ -1204,7 +1204,7 @@ bool ikGetTargetDummy(int tipDummyHandle,int* targetDummyHandle)
 #### Parameters:
 
 - **tipDummyHandle** (int): the handle of the tip dummy
-- **targetDummyHandle** (int*): the handle of the target dummy, in return. Is -1 if no target is associated with the tip dummy
+- **targetDummyHandle** (int\*): the handle of the target dummy, in return. Is -1 if no target is associated with the tip dummy
 
 #### Return values:
 
@@ -1226,12 +1226,12 @@ bool ikHandleGroups(const std::vector* ikGroupHandles,int* result=nullptr,double
 
 #### Parameters:
 
-- **ikGroupHandles** (const std::vector*): the handles of the IK groups. If one handle is specified, then a simple IK calculation is performed. If more than one handle is specified, then a projected IK computation is performed, where each group calculation result is projected into the previous group's null space, i.e. dq=dq0+NP0*(dq1+NP1*(dq2+NP2*(...))), where dqi is the result of i-th task's IK (i.e. typically J#*e), and NPi is the i-th task's I-J#*J
-- **result** (int*, default: nullptr): the bit-coded execution result, in return. Possible values are ik_calc_notperformed, ik_calc_cannotinvert, ik_calc_notwithintolerance, ik_calc_stepstoobig, ik_calc_limithit. Can be nullptr
-- **precision** (double*): a pointer to 2 values, receiving the largest linear and angular distance between all tip-target pairs. Can be nullptr
-- **cb** (int(*cb)(const int*,double*,const int*,const int*,const int*,const, default: nullptr): an optional callback address that allows to inspect and manipulate the generated jacobians and error vector:
-  - int jacobianCallback(const int jacobianSize[2],double* jacobian,const int* rowConstraints,const int* rowIkElements,const int* colHandles,const int* colStages,double* errorVector,double* qVector,double* jacobianPseudoinverse)
-  - The return value is bit-coded: bit0=qVector is provided, bit1=jacobianPseudoinverse is provided. jacobian and errorVector can be modified, and qVector can be set (set also return bit0 in that case). If jacobianPseudoinverse is provided (set also return bit1 in that case), then if qVector is not provided, qVector will be computed simply like: qVector=jacobianPseudoinverse*errorVector. If qVector and jacobianPseudoinverse are not provided, then internal calculations are used.
+- **ikGroupHandles** (const std::vector\*): the handles of the IK groups. If one handle is specified, then a simple IK calculation is performed. If more than one handle is specified, then a projected IK computation is performed, where each group calculation result is projected into the previous group's null space, i.e. dq = dq0 + NP0 \* (dq1 + NP1 \* (dq2 + NP2 \* (...))), where dqi is the result of i-th task's IK (i.e. typically J# \* e), and NPi is the i-th task's I - J# \* J
+- **result** (int\*, default: nullptr): the bit-coded execution result, in return. Possible values are ik_calc_notperformed, ik_calc_cannotinvert, ik_calc_notwithintolerance, ik_calc_stepstoobig, ik_calc_limithit. Can be nullptr
+- **precision** (double\*): a pointer to 2 values, receiving the largest linear and angular distance between all tip-target pairs. Can be nullptr
+- **cb** (int(\*cb)(const int\*,double\*,const int\*,const int\*,const int\*,const, default: nullptr): an optional callback address that allows to inspect and manipulate the generated jacobians and error vector:
+  - int jacobianCallback(const int jacobianSize[2],double\* jacobian,const int\* rowConstraints,const int\* rowIkElements,const int\* colHandles,const int\* colStages,double\* errorVector,double\* qVector,double\* jacobianPseudoinverse)
+  - The return value is bit-coded: bit0=qVector is provided, bit1=jacobianPseudoinverse is provided. jacobian and errorVector can be modified, and qVector can be set (set also return bit0 in that case). If jacobianPseudoinverse is provided (set also return bit1 in that case), then if qVector is not provided, qVector will be computed simply like: qVector = jacobianPseudoinverse \* errorVector. If qVector and jacobianPseudoinverse are not provided, then internal calculations are used.
 
 #### Return values:
 
@@ -1253,7 +1253,7 @@ bool ikLoad(const unsigned char* data,size_t dataLength)
 
 #### Parameters:
 
-- **data** (const unsigned char*): a pointer to a buffer with the kinematic content.
+- **data** (const unsigned char\*): a pointer to a buffer with the kinematic content.
 - **dataLength** (size_t): the size of the kinematic content buffer.
 
 #### Return values:
@@ -1276,7 +1276,7 @@ void ikReleaseBuffer(void* buffer)
 
 #### Parameters:
 
-- **buffer** (void*): the buffer to release.
+- **buffer** (void\*): the buffer to release.
 
 #### Return values:
 
@@ -1294,7 +1294,7 @@ unsigned char* ikSave(size_t* dataLength)
 
 #### Parameters:
 
-- **dataLength** (size_t*): the size of the kinematic content buffer.
+- **dataLength** (size_t\*): the size of the kinematic content buffer.
 
 #### Return values:
 
@@ -1496,9 +1496,9 @@ bool ikSetJointDependency(int jointHandle,int dependencyJointHandle,double offse
 
 - **jointHandle** (int): the handle of the joint.
 - **dependencyJointHandle** (int): the handle of the joint, this joint is dependent of. -1 to disable.
-- **offset** (double, default: 0.0): the offset. We have joint linear/angular position = dependency joint linear/angular position * mult + offset
-- **mult** (double, default: 1.0): the multiplication factor. We have joint linear/angular position = dependency joint linear/angular position * mult + offset
-- **cb** (double(*cb)(int ikEnv,int slaveJoint,double, default: nullptr): an optional callback address that allows to provide a custom dependency function:
+- **offset** (double, default: 0.0): the offset. We have joint linear/angular position = dependency joint linear/angular position \* mult + offset
+- **mult** (double, default: 1.0): the multiplication factor. We have joint linear/angular position = dependency joint linear/angular position \* mult + offset
+- **cb** (double(\*cb)(int ikEnv,int slaveJoint,double, default: nullptr): an optional callback address that allows to provide a custom dependency function:
   - double dependencyCallback(int ikEnv,int slaveJointHandle,double masterJointPosition)
 
 #### Return values:
@@ -1523,7 +1523,7 @@ bool ikSetJointInterval(int jointHandle,bool cyclic,const double* intervalMinAnd
 
 - **jointHandle** (int): the handle of the joint.
 - **cyclic** (bool): whether the joint is cyclic (has no limits). Only revolute joints can be cyclic.
-- **intervalMinAndRange** (const double*, default: nullptr): a pointer to two values: the joint lower limit, and the joint range (i.e. joint upper limit = joint lower limit + joint range)
+- **intervalMinAndRange** (const double\*, default: nullptr): a pointer to two values: the joint lower limit, and the joint range (i.e. joint upper limit = joint lower limit + joint range)
 
 #### Return values:
 
@@ -1708,7 +1708,7 @@ bool ikSetObjectMatrix(int objectHandle,int relativeToObjectHandle,const C4X4Mat
 
 - **objectHandle** (int): the handle of the object.
 - **relativeToObjectHandle** (int): the handle of an object relative to which the matrix is expressed. Otherwise, specify ik_handle_world if you specify the absolute matrix, or ik_handle_parent if you specify the matrix relative to the parent object.
-- **matrix** (const C4X4Matrix*): the transformation matrix
+- **matrix** (const C4X4Matrix\*): the transformation matrix
 
 #### Return values:
 
@@ -1756,7 +1756,7 @@ bool ikSetObjectTransformation(int objectHandle,int relativeToObjectHandle,const
 
 - **objectHandle** (int): the handle of the object.
 - **relativeToObjectHandle** (int): the handle of an object relative to which the transformation is expressed. Otherwise, specify ik_handle_world if you specify the absolute transformation, or ik_handle_parent if you specify the transformation relative to the parent object.
-- **transf** (const CPose*): the transformation.
+- **transf** (const CPose\*): the transformation.
 
 #### Return values:
 
@@ -1779,7 +1779,7 @@ bool ikSetSphericalJointMatrix(int jointHandle,const C3X3Matrix* rotMatrix)
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **rotMatrix** (const C3X3Matrix*): the rotation transformation matrix to apply.
+- **rotMatrix** (const C3X3Matrix\*): the rotation transformation matrix to apply.
 
 #### Return values:
 
@@ -1802,7 +1802,7 @@ bool ikSetSphericalJointQuaternion(int jointHandle,const CQuaternion* quaternion
 #### Parameters:
 
 - **jointHandle** (int): the handle of the joint.
-- **quaternion** (const CQuaternion*): the rotation transformation to apply.
+- **quaternion** (const CQuaternion\*): the rotation transformation to apply.
 
 #### Return values:
 
