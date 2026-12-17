@@ -1089,7 +1089,7 @@ bool ikGetObjectMatrix(int objectHandle,int relativeToObjectHandle,C4X4Matrix* m
 
 - **objectHandle** (int): the handle of the object.
 - **relativeToObjectHandle** (int): the handle of an object relative to which we want the matrix expressed. Otherwise, specify ik_handle_world if you want the absolute matrix, or ik_handle_parent if you want the matrix relative to the parent object.
-- **matrix** (C4X4Matrix\*): a pointer to 12 values representing the transformation matrix (the last row of the 4x4 matrix (0,0,0,1) is omitted)
+- **matrix** (C4X4Matrix\*): a pointer to 12 values representing the transformation matrix (the last row of the 4×4 matrix (0,0,0,1) is omitted)
 
 #### Return values:
 
